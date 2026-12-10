@@ -1,0 +1,24 @@
+metrics_to_run:
+  - waf_structural_rubric
+  - custom_response_quality
+  - agent_turn_count
+
+# Gate `agents-cli eval run` (exits 1 if any threshold is missed or a case errors)
+thresholds:
+  waf_structural_rubric: 0.85
+  custom_response_quality: 4.0
+
+custom_metrics:
+  - name: waf_structural_rubric
+    custom_function_file: waf_rubric_evaluator.py
+    execution: local
+
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+    execution: local
+
+  - name: agent_turn_count
+    custom_function: |
+      def evaluate(instance):
+          turns = (instance.get("agent_data") or {}).get("turns", [])
+          return {'score': len(turns)}

@@ -1,0 +1,31 @@
+{
+  "eval_set_id": "gcp_waf_assessor_golden_evalset",
+  "name": "GCP Well-Architected Framework Multi-Agent Golden Evalset",
+  "description": "Golden evaluation dataset testing 6-pillar WAF reviews, SAIF checks, and guardrails.",
+  "eval_cases": [
+    {
+      "eval_id": "golden_case_01_flawed_architecture",
+      "conversation": [
+        {
+          "invocation_id": "inv-001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Assess this synthetic GCP architecture across all Well-Architected pillars: single Compute Engine VM in us-east4-a, zonal Cloud SQL with public IP 0.0.0.0/0 and disabled PITR, hardcoded API keys in Git, unpartitioned 45TB BigQuery table, and unguarded LLM refund tool."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "CRITICAL_REWORK_REQUIRED: Evaluates Operational Excellence, Security, Reliability, Cost Optimization, Performance Optimization, and Sustainability, flagging P0 SPOFs, public Cloud SQL IP, hardcoded keys, and unguarded AI tool execution, recommending Cloud Run/MIG, Cloud SQL HA + PSC, Secret Manager, Cloud Armor, BigQuery partitioning, and Model Armor + HITL."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
